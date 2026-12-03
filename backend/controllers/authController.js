@@ -35,7 +35,7 @@ const registerUser = async (req, res) => {
     const hashPassword = await bcrypt.hash(password, salt);
 
     // create new user
-    const user = User.create({
+    const user = await User.create({
       name,
       email,
       password: hashPassword,
@@ -45,11 +45,11 @@ const registerUser = async (req, res) => {
 
     // return user data with JWT
     res.status(201).json({
-      _id: (await user)._id,
-      name: (await user).name,
-      email: (await user).email,
-      role: (await user).role,
-      profileImageUrl: (await user).profileImageUrl,
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      profileImageUrl: user.profileImageUrl,
       token: generateToken(user._id),
     });
   } catch (error) {

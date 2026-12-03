@@ -27,7 +27,10 @@ axiosInstance.interceptors.response.use(
   (error) => {
     // handle common error globally
     if (error.response) {
-      if (error.response.status === 401) {
+      if (
+        error.response.status === 401 &&
+        window.location.pathname !== "/login"
+      ) {
         // redirect to login page
         window.location.href = "/login";
       } else if (error.response.status === 500) {
@@ -36,6 +39,7 @@ axiosInstance.interceptors.response.use(
     } else if (error.code === "ECONNABORTED") {
       console.error("Request Timeout, Please try again...");
     }
+    return Promise.reject(error);
   }
 );
 

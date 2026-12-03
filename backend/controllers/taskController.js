@@ -407,7 +407,7 @@ const getUserDashboardData = async (req, res) => {
 
     // fetch recent 10 tasks for loggedIn users
     const recentTask = await Task.find({ assignedTo: userId })
-      .sort({ createAt: -1 })
+      .sort({ createdAt: -1 })
       .limit(10)
       .select("title status priority dueDate createdAt");
 
