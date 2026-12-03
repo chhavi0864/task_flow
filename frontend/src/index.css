@@ -4,7 +4,7 @@
 @theme {
   --font-display: "Poppins", "sans-serif";
   --breakpoint-3xl: 1920px;
-  --primary-color: #1368ec;
+  --primary-color: #0d9488;
 }
 
 @layer base {
@@ -13,47 +13,48 @@
   }
 
   body {
-    background-color: #fcfbfc;
+    background-color: #f8fafc;
+    color: #0f172a;
     overflow-x: hidden;
   }
 }
 
 .input-box {
-  @apply w-full flex justify-between gap-3 text-sm text-black bg-slate-100/50 rounded px-4 py-3 mb-4 mt-3 border border-slate-200 outline-none;
+  @apply w-full flex justify-between gap-3 text-sm text-slate-900 bg-slate-50 rounded-lg px-4 py-3 mb-4 mt-3 border border-slate-200 outline-none focus-within:border-teal-600;
 }
 
 .btn-primary {
-  @apply w-full text-sm font-medium text-white bg-blue-600 shadow-lg shadow-purple-600/5 p-[10px] rounded-md my-1 hover:bg-blue-600/15 hover:text-blue-600 cursor-pointer;
+  @apply w-full text-sm font-medium text-white bg-slate-900 shadow-sm p-[10px] rounded-lg my-1 hover:bg-teal-700 transition-colors cursor-pointer;
 }
 
 .card {
-  @apply bg-white p-6 rounded-2xl shadow-md shadow-gray-100 border border-gray-200/50;
+  @apply bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80;
 }
 
 .card-btn {
-  @apply flex items-center gap-3 text-[12px] font-medium text-gray-700 hover:text-blue-600 bg-gray-50 hover:bg-blue-50 px-4 py-1.5 rounded-lg border border-gray-200/50 cursor-pointer;
+  @apply flex items-center gap-2 text-[12px] font-medium text-slate-700 hover:text-teal-700 bg-slate-50 hover:bg-teal-50 px-4 py-1.5 rounded-lg border border-slate-200 transition-colors cursor-pointer;
 }
 
 .card-btn-fill {
-  @apply flex items-center gap-3 text-[12px] font-medium text-white hover:text-blue-600 bg-blue-600 hover:bg-blue-50 px-4 py-1.5 rounded-lg border border-blue-600 cursor-pointer;
+  @apply flex items-center gap-2 text-[12px] font-medium text-white bg-slate-900 hover:bg-teal-700 px-4 py-1.5 rounded-lg border border-slate-900 hover:border-teal-700 transition-colors cursor-pointer;
 }
 
 .form-card {
-  @apply bg-white p-6 rounded-lg shadow-md shadow-gray-100 border border-gray-200/50;
+  @apply bg-white p-6 rounded-xl shadow-sm border border-slate-200/80;
 }
 
 .form-input {
-  @apply w-full text-sm text-black outline-none bg-white border border-slate-100 px-2.5 py-3 rounded-md mt-2 placeholder:text-gray-500;
+  @apply w-full text-sm text-slate-900 outline-none bg-white border border-slate-200 focus:border-teal-600 px-3 py-2.5 rounded-lg mt-2 placeholder:text-slate-400;
 }
 
 .add-btn {
-  @apply w-full flex items-center justify-center gap-1.5 text-xs md:text-sm font-medium text-blue-600 whitespace-nowrap bg-blue-50 border border-blue-100 rounded-lg px-4 py-2 cursor-pointer;
+  @apply w-full flex items-center justify-center gap-1.5 text-xs md:text-sm font-medium text-white whitespace-nowrap bg-teal-600 hover:bg-teal-700 border border-teal-600 rounded-lg px-4 py-2 transition-colors cursor-pointer;
 }
 
 .download-btn {
-  @apply items-center gap-3 text-xs md:text-[13px] text-lime-900 bg-lime-100 px-2 md:px-3 py-2 rounded border border-lime-200 hover:border-lime-400 cursor-pointer;
+  @apply items-center gap-2 text-xs md:text-[13px] font-medium text-teal-800 bg-teal-50 px-3 py-2 rounded-lg border border-teal-200 hover:bg-teal-100 hover:border-teal-300 transition-colors cursor-pointer;
 }
 
 .user-card {
-  @apply bg-white p-4 rounded-xl shadow-md shadow-gray-100 border border-gray-200/50;
+  @apply bg-white p-4 rounded-xl shadow-sm border border-slate-200/80;
 }

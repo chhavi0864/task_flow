@@ -12,8 +12,9 @@ import { LuArrowRight } from "react-icons/lu";
 import TaskListTable from "../../components/TaskListTable";
 import CustomPieChart from "../../components/Charts/CustomPieChart";
 import CustomBarChart from "../../components/Charts/CustomBarChart";
+import TasksAttentionSection from "../../components/TasksAttentionSection";
 
-const COLORS = ["#8D51FF", "#00B8DB", "#7BCE00"];
+const COLORS = ["#0F172A", "#0D9488", "#64748B"];
 
 const Dashboard = () => {
   useUserAuth();
@@ -66,62 +67,105 @@ const Dashboard = () => {
     navigate("/admin/tasks");
   };
 
+  const handleTaskClick = (task) => {
+    if (task?._id) {
+      navigate("/admin/create-task", { state: { taskId: task._id } });
+    }
+  };
+
   useEffect(() => {
     getDashboardData();
 
     return () => {};
   }, []);
 
+  const stats = dashboardData?.statistics || {};
+
   return (
     <DashboardLayout activeMenu="Dashboard">
       <div className="card my-5">
         <div>
           <div className="col-span-3">
-            <h2 className="text-xl md:text-2xl">Welcome Back! {user?.name} </h2>
-            <p className="text-xs md:text-[13px] text-gray-400 mt-1.5">
+            <h2 className="text-xl md:text-2xl font-semibold text-slate-900">
+              Welcome Back, {user?.name}
+            </h2>
+            <p className="text-xs md:text-[13px] text-slate-500 mt-1">
               {moment().format("dddd Do MMM YYYY")}
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mt-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 mt-5">
           <InfoCard
-            // icon={<IOMdCard />}
             label="Total Tasks"
             value={addThousandsSeparator(
               dashboardData?.charts?.taskDistribution?.All || 0
             )}
-            color="bg-blue-600"
+            color="bg-slate-900"
           />
           <InfoCard
             label="Pending Tasks"
             value={addThousandsSeparator(
               dashboardData?.charts?.taskDistribution?.Pending || 0
             )}
-            color="bg-violet-500"
+            color="bg-slate-500"
           />
           <InfoCard
             label="In Progress Tasks"
             value={addThousandsSeparator(
               dashboardData?.charts?.taskDistribution?.InProgress || 0
             )}
-            color="bg-cyan-500"
+            color="bg-teal-600"
           />
           <InfoCard
             label="Completed Tasks"
             value={addThousandsSeparator(
               dashboardData?.charts?.taskDistribution?.Completed || 0
             )}
-            color="bg-lime-500"
+            color="bg-teal-500"
           />
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-5 mt-4 pt-4 border-t border-slate-100">
+          <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-rose-50/70 border border-rose-200/70">
+            <span className="text-xs font-medium text-rose-800">Overdue Tasks</span>
+            <span className="text-base font-bold text-rose-700">
+              {addThousandsSeparator(stats.overdueTasks || 0)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-orange-50/70 border border-orange-200/70">
+            <span className="text-xs font-medium text-orange-800">
+              Critical (≤ 48h)
+            </span>
+            <span className="text-base font-bold text-orange-700">
+              {addThousandsSeparator(stats.criticalTasks || 0)}
+            </span>
+          </div>
+          <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-teal-50/70 border border-teal-200/70">
+            <span className="text-xs font-medium text-teal-900">
+              Upcoming (≤ 5 days)
+            </span>
+            <span className="text-base font-bold text-teal-700">
+              {addThousandsSeparator(stats.upcomingTasks || 0)}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="my-5">
+        <TasksAttentionSection
+          tasks={dashboardData?.attentionTasks || []}
+          totalCount={dashboardData?.attentionTotal || 0}
+          onTaskClick={handleTaskClick}
+          onViewAll={onSeeMore}
+        />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-4 md:my-6">
         <div>
           <div className="card">
             <div className="flex items-center justify-between">
-              <h5 className="font-medium">Task Distribution</h5>
+              <h5 className="font-semibold text-slate-900">Task Distribution</h5>
             </div>
             <CustomPieChart data={pieChartData} colors={COLORS} />
           </div>
@@ -129,7 +173,7 @@ const Dashboard = () => {
         <div>
           <div className="card">
             <div className="flex items-center justify-between">
-              <h5 className="font-medium">Task Priority Levels</h5>
+              <h5 className="font-semibold text-slate-900">Task Priority Levels</h5>
             </div>
             <CustomBarChart data={barChartData} />
           </div>
@@ -138,12 +182,15 @@ const Dashboard = () => {
         <div className="md:col-span-2">
           <div className="card">
             <div className="flex items-center justify-between ">
-              <h5 className="text-lg">Recent Tasks</h5>
+              <h5 className="text-lg font-semibold text-slate-900">Recent Tasks</h5>
               <button className="card-btn" onClick={onSeeMore}>
                 See All <LuArrowRight className="text-base" />
               </button>
             </div>
-            <TaskListTable tableData={dashboardData?.recentTask || []} />
+            <TaskListTable
+              tableData={dashboardData?.recentTask || []}
+              onTaskClick={handleTaskClick}
+            />
           </div>
         </div>
       </div>
